@@ -1,0 +1,77 @@
+import java.util.Scanner;
+
+class ATMSimulator
+{
+public static void main(String[] args)
+{
+int bal=10000 , amount;
+Scanner sc = new Scanner(System.in);
+
+int correctAccNo = 23576;
+int correctPin = 4755;
+
+try
+{
+System.out.println("Enter Account Number :");
+int acc = sc.nextInt();
+System.out.println("Enter PIN to login:");
+int pin = sc.nextInt();
+if(acc == correctAccNo && pin == correctPin)
+{
+       System.out.println("Login Succesfull");
+
+while(true)
+{
+int choice;
+System.out.println();
+System.out.println();
+System.out.println("1.Check Balance.");
+System.out.println("2.Deposit Money.");
+System.out.println("3.Withdraw Money.");
+System.out.println("4.Exit");
+System.out.println("Enter your choice:");
+choice = sc.nextInt();
+
+switch(choice)
+{
+    case 1:System.out.println("Your account balance is : "+bal);
+           break;
+    case 2:System.out.println("Enter amount to be deposited :");
+           amount = sc.nextInt();
+           bal=bal+amount;
+           System.out.println("Amount deposited successfully!!");
+           System.out.println("Updated balance is :"+bal);
+           break;
+    case 3:System.out.println("Enter the amount to withdraw :");
+           amount = sc.nextInt();
+           if(amount <= bal)
+           {
+              System.out.println("Amount is withdrawn!!");
+              bal=bal-amount;
+              System.out.println("Updated balance is :"+bal);
+           
+           }
+           else
+           {
+              System.out.println("Insufficient Balance");
+           }
+           break;
+    case 4:System.exit(0);
+           break;    
+    default:
+       System.out.println("Invalid choice.Please try again.");
+}
+}
+}
+
+else
+{
+       System.out.println("Invalid Account Number/PIN");
+}
+}
+catch(Exception e)
+{
+    System.out.println("Invalid input.Enter numbers only.");
+}
+}
+}
